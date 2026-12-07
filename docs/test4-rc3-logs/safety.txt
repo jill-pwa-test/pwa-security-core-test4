@@ -1,0 +1,32 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc3 test:safety:model
+> node tests/safety-model-runner.mjs
+
+RUN SB01 saved file required at prepare and same-session restore
+PASS SB01 saved file required at prepare and same-session restore
+RUN SB02 manual lock then reverify saved safety
+PASS SB02 manual lock then reverify saved safety
+RUN SB03 simulated background revocation / lock signal (not real background)
+PASS SB03 simulated background revocation / lock signal (not real background)
+RUN SB04 fresh instance reopens and verifies saved file
+PASS SB04 fresh instance reopens and verifies saved file
+RUN SB05 record or attachment mutation invalidates safety receipt
+PASS SB05 record or attachment mutation invalidates safety receipt
+RUN SB06 reject foreign account/dataset and stale security revision
+PASS SB06 reject foreign account/dataset and stale security revision
+RUN SB07 wrong password, changed ZIP, tampered receipt rejected
+PASS SB07 wrong password, changed ZIP, tampered receipt rejected
+RUN SB08 non-encrypted or ordinary backups not accepted as safety; all policies
+PASS SB08 non-encrypted or ordinary backups not accepted as safety; all policies
+RUN SB09 explicit commit required and selected safety must match prepared file
+PASS SB09 explicit commit required and selected safety must match prepared file
+RUN SB10 concurrent write invalidates candidate commit
+PASS SB10 concurrent write invalidates candidate commit
+RUN SB11 interrupted candidate stays READY without commit permission; fresh candidate
+PASS SB11 interrupted candidate stays READY without commit permission; fresh candidate
+RUN SB12 original dataset and history content preserved
+PASS SB12 original dataset and history content preserved
+RUN SB13 consecutive restore: active dataset count and safety guard
+PASS SB13 consecutive restore: active dataset count and safety guard
+DONE PASS 13 FAIL 0
+MODEL ONLY: not real browser/IndexedDB

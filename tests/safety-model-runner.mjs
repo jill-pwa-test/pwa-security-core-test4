@@ -1,0 +1,1 @@
+import {installModel} from './model/idb-model.mjs';import {runSafety} from './safety-suite.js';installModel();globalThis.document={hidden:false,addEventListener(){}};globalThis.__safetyModel=true;const r=await runSafety();console.log('MODEL ONLY: not real browser/IndexedDB');process.exitCode=r.fail?1:0;

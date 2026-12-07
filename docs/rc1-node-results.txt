@@ -1,0 +1,56 @@
+
+> pwa-security-core@1.0.0-beta.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: password NFC and length
+ok 1 - password NFC and length
+  ---
+  duration_ms: 1.625189
+  type: 'test'
+  ...
+# Subtest: recovery format
+ok 2 - recovery format
+  ---
+  duration_ms: 4.036299
+  type: 'test'
+  ...
+# Subtest: AES roundtrip, AAD, tamper, IV
+ok 3 - AES roundtrip, AAD, tamper, IV
+  ---
+  duration_ms: 8.677985
+  type: 'test'
+  ...
+# Subtest: PBKDF2 deterministic
+ok 4 - PBKDF2 deterministic
+  ---
+  duration_ms: 260.242832
+  type: 'test'
+  ...
+# Subtest: same raw key identity across imports
+ok 5 - same raw key identity across imports
+  ---
+  duration_ms: 9.029011
+  type: 'test'
+  ...
+# Subtest: reservation callback precedes encryption and rejection stops seal
+ok 6 - reservation callback precedes encryption and rejection stops seal
+  ---
+  duration_ms: 3.136818
+  type: 'test'
+  ...
+# Subtest: invalid IV rejected
+ok 7 - invalid IV rejected
+  ---
+  duration_ms: 0.690386
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 359.965332

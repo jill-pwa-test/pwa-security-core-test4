@@ -1,0 +1,18 @@
+PASS syntax 16 JS/MJS/inline scripts
+demo/demo.js
+index.html inline 1
+src/attachment-layout.js
+src/core.js
+src/crypto.js
+src/storage.js
+sw.js
+tests/attachment-layout.test.js
+tests/attachment-manual.js
+tests/attachments.js
+tests/browser.html inline 1
+tests/crypto.test.js
+tests/model/idb-model.mjs
+tests/model-runner.mjs
+tests/special.js
+tests/test2.test.js
+PASS manifest/version/SW precache paths

@@ -1,0 +1,4 @@
+2026-12-05 Chromium 144.0.7559.96 / Playwright
+data:text/html,hello -> net::ERR_BLOCKED_BY_ADMINISTRATOR
+http://127.0.0.1:18731/tests/browser.html -> net::ERR_BLOCKED_BY_ADMINISTRATOR
+Real browser: 0/57 executed; no browser/iPhone acceptance result.

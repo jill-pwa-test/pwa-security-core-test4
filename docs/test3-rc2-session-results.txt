@@ -1,0 +1,10 @@
+PASS restore saved
+PASS explicit priority
+PASS new default
+PASS invalid explicit
+PASS manual recovery
+PASS storage unavailable
+PASS invalid manual
+PASS new session
+PASS busy guard
+PASS unlocked guard

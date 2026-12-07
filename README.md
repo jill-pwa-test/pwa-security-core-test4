@@ -1,0 +1,21 @@
+# PWA Security Core V1.0.0-beta.1-test4-rc2
+
+第三批「共用備份、還原及舊版資料相容」測試候選版。僅限獨立測試 Origin、虛擬資料與虛擬憑證；**禁止正式部署、宿主正式導入及真實資料操作**。尚未完成真實 IndexedDB、Windows Edge、iPhone 或正式安全審核。
+
+## 測試入口
+
+在獨立 HTTPS 測試區部署本 ZIP 根目錄後，從 `index.html` 開啟：
+
+1. 原有瀏覽器整合、專項及附件回歸測試（既有 57 項）。
+2. 第三批自動專項 `tests/backup-suite.html`（B01～B16）。
+3. 第三批實機專項 `tests/backup-manual.html`（政策、備份下載、還原、跨視窗、歷史金鑰、舊版快照、容量）。
+
+Node 可執行 `npm test`、`npm run test:model`、`npm run test:backup:model`。交易模型不是實際 IndexedDB；實際測試狀態、操作方式及限制見 `docs/test4-rc1-status.md`。
+
+## 安全與版本
+
+保留 test3-rc2 基準 ZIP 及 8 份核心規格原文；本包不包含任何真實資料或憑證。改用 `security-core-test4:` 資料庫前綴，非破壞性 schema 1→2 新增 `datasetRecords`、`datasetAttachments`、`history`。既有 Object Store 不刪除；初始資料仍可由原 store 讀取。還原候選採新資料集，提交時原子切換指標、金鑰封裝及安全版本。Service Worker 使用獨立 test4-rc2 快取，不清除舊快取。舊版視窗阻擋與升級流程仍須實機驗證。
+
+備份政策預設 `REQUIRED`，`OPTIONAL` 與 `NONE` 由宿主可信設定提供。非加密匯出／匯入須宿主資料驗證及明確的非敏感允許規則；未知或敏感項目拒絕。覆寫前安全備份仍必須加密且重新選取保存的檔案核對。ZIP 只支援本版本 STORE 格式，不解壓至檔案系統。
+
+原始金融管理 beta.1 尚無舊版 JSON 備份檔案功能；只實作已取得證據的 `vault/main` 舊資料庫相容及加密快照。其他舊版 JSON 格式待補資料。跨 Origin 無法直接核對來源後續寫入，必須以明確確認的匯出快照處理。舊資料與歷史金鑰不自動清理。

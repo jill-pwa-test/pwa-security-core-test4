@@ -1,0 +1,1 @@
+import {installModel} from './model/idb-model.mjs';import {runSuite} from './backup-suite.js';installModel();globalThis.document={hidden:false,addEventListener(){}};const r=await runSuite();console.log('MODEL ONLY: not real browser/IndexedDB');process.exitCode=r.fail?1:0;

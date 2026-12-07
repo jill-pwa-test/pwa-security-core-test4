@@ -1,0 +1,1 @@
+NOT RUN / BLOCKED. Chromium launched through Playwright, but local HTTP (127.0.0.1) and local file navigation both returned net::ERR_BLOCKED_BY_ADMINISTRATOR. No real browser/IndexedDB test result obtained. Windows Edge and iPhone not run. Model results are not browser proof.

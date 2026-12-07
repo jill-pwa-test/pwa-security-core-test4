@@ -1,0 +1,158 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB
+ok 1 - attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB
+  ---
+  duration_ms: 2.438253
+  type: 'test'
+  ...
+# Subtest: settings bounded and invalid numbers rejected
+ok 2 - settings bounded and invalid numbers rejected
+  ---
+  duration_ms: 0.432619
+  type: 'test'
+  ...
+# Subtest: capacity reservation includes old active data and concurrent pending
+ok 3 - capacity reservation includes old active data and concurrent pending
+  ---
+  duration_ms: 0.399971
+  type: 'test'
+  ...
+# Subtest: 80% and 90% boundaries count reservations, commit/replacement/delete
+ok 4 - 80% and 90% boundaries count reservations, commit/replacement/delete
+  ---
+  duration_ms: 0.251401
+  type: 'test'
+  ...
+# Subtest: ledger and head validation fail closed on corrupt accounting
+ok 5 - ledger and head validation fail closed on corrupt accounting
+  ---
+  duration_ms: 0.423546
+  type: 'test'
+  ...
+# Subtest: pending bounds and count limit
+ok 6 - pending bounds and count limit
+  ---
+  duration_ms: 0.188458
+  type: 'test'
+  ...
+# Subtest: Web Crypto attachment AAD binds token, revision, ID, index
+ok 7 - Web Crypto attachment AAD binds token, revision, ID, index
+  ---
+  duration_ms: 11.136385
+  type: 'test'
+  ...
+# Subtest: policy fails closed; NONE safety exception; forbidden plain
+ok 8 - policy fails closed; NONE safety exception; forbidden plain
+  ---
+  duration_ms: 1.27939
+  type: 'test'
+  ...
+# Subtest: encrypted ZIP round trip and hidden business IDs
+ok 9 - encrypted ZIP round trip and hidden business IDs
+  ---
+  duration_ms: 326.786883
+  type: 'test'
+  ...
+# Subtest: wrong password rejected, wrong host rejected
+ok 10 - wrong password rejected, wrong host rejected
+  ---
+  duration_ms: 262.195574
+  type: 'test'
+  ...
+# Subtest: unique backup identifiers and salts
+ok 11 - unique backup identifiers and salts
+  ---
+  duration_ms: 262.095184
+  type: 'test'
+  ...
+# Subtest: plain backup requires explicit confirmation and classifier
+ok 12 - plain backup requires explicit confirmation and classifier
+  ---
+  duration_ms: 5.941908
+  type: 'test'
+  ...
+# Subtest: modified ciphertext with corrected CRC still fails authenticated scan
+ok 13 - modified ciphertext with corrected CRC still fails authenticated scan
+  ---
+  duration_ms: 270.458113
+  type: 'test'
+  ...
+# Subtest: missing and extra ZIP entries rejected
+ok 14 - missing and extra ZIP entries rejected
+  ---
+  duration_ms: 404.332616
+  type: 'test'
+  ...
+# Subtest: bad path, duplicate, invalid ZIP and excessive entry refused
+ok 15 - bad path, duplicate, invalid ZIP and excessive entry refused
+  ---
+  duration_ms: 0.68322
+  type: 'test'
+  ...
+# Subtest: plain checksum detects corruption, not provenance
+ok 16 - plain checksum detects corruption, not provenance
+  ---
+  duration_ms: 3.835375
+  type: 'test'
+  ...
+# Subtest: legacy source original password encoding and recovery KDF
+ok 17 - legacy source original password encoding and recovery KDF
+  ---
+  duration_ms: 995.016278
+  type: 'test'
+  ...
+# Subtest: password NFC and length
+ok 18 - password NFC and length
+  ---
+  duration_ms: 2.241322
+  type: 'test'
+  ...
+# Subtest: recovery format
+ok 19 - recovery format
+  ---
+  duration_ms: 6.603577
+  type: 'test'
+  ...
+# Subtest: AES roundtrip, AAD, tamper, IV
+ok 20 - AES roundtrip, AAD, tamper, IV
+  ---
+  duration_ms: 18.092283
+  type: 'test'
+  ...
+# Subtest: PBKDF2 deterministic
+ok 21 - PBKDF2 deterministic
+  ---
+  duration_ms: 271.721572
+  type: 'test'
+  ...
+# Subtest: same raw key identity across imports
+ok 22 - same raw key identity across imports
+  ---
+  duration_ms: 7.908025
+  type: 'test'
+  ...
+# Subtest: reservation callback precedes encryption and rejection stops seal
+ok 23 - reservation callback precedes encryption and rejection stops seal
+  ---
+  duration_ms: 4.038888
+  type: 'test'
+  ...
+# Subtest: invalid IV rejected
+ok 24 - invalid IV rejected
+  ---
+  duration_ms: 0.921231
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2600.532494

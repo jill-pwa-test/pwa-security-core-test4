@@ -1,0 +1,38 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc2 test:backup:model
+> node tests/backup-suite-model.mjs
+
+RUN B01 REQUIRED default and plain rejection
+PASS B01 REQUIRED default and plain rejection
+RUN B02 OPTIONAL explicit plain export/import; sensitive mixed refused
+PASS B02 OPTIONAL explicit plain export/import; sensitive mixed refused
+RUN B03 NONE plain default, encrypted safety exception
+PASS B03 NONE plain default, encrypted safety exception
+RUN B04 restore existing requires fresh safety backup and saved file
+PASS B04 restore existing requires fresh safety backup and saved file
+RUN B05 stale safety backup cannot authorize overwrite
+PASS B05 stale safety backup cannot authorize overwrite
+RUN B06 cross-window mutation invalidates prepared restore
+PASS B06 cross-window mutation invalidates prepared restore
+RUN B07 lock revokes candidate; restart reports persisted status
+PASS B07 lock revokes candidate; restart reports persisted status
+RUN B08 fresh DEKs across independent targets, preserved source
+PASS B08 fresh DEKs across independent targets, preserved source
+RUN B09 history survives password change, recovery replacement, reset and rotation
+PASS B09 history survives password change, recovery replacement, reset and rotation
+RUN B10 NONE safety backup needed even for plain overwrite
+PASS B10 NONE safety backup needed even for plain overwrite
+RUN B11 capacity limit and 1 MiB ZIP attachment segments
+PASS B11 capacity limit and 1 MiB ZIP attachment segments
+RUN B12 original-schema synthetic legacy export and migrate; source retained
+PASS B12 original-schema synthetic legacy export and migrate; source retained
+RUN B13 required cannot import plain; policy not imported from backup
+PASS B13 required cannot import plain; policy not imported from backup
+RUN B14 no historical dataset deletion through cancel
+PASS B14 no historical dataset deletion through cancel
+RUN B15 post-commit corruption blocks unlock; historical recovery export
+PASS B15 post-commit corruption blocks unlock; historical recovery export
+RUN B16 V1 to V2 upgrade preserves original encrypted record
+PASS B16 V1 to V2 upgrade preserves original encrypted record
+DONE PASS 16 FAIL 0
+MODEL ONLY: not real browser/IndexedDB

@@ -1,0 +1,11 @@
+{
+  "name": "pwa-security-core",
+  "version": "1.0.0-beta.1-test4-rc2",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:model": "node tests/model-runner.mjs all",
+    "test:backup:model": "node tests/backup-suite-model.mjs"
+  }
+}

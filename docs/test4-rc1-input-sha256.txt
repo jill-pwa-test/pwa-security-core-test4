@@ -1,0 +1,5 @@
+2751b7cbec321ac064d6985fa6816bfa689b70da9212327aab5f7d52d738814c  PWA-Security-Core-V1.0.0-DOC01-DOC08.zip
+f9fd459665bb7a5b605ae1a4b98d86e25feaa92616c5b9387ce4ff8f569b78ed  finance-manager-v1.0.0-beta.1.zip
+614686f4e841dbe6ebec437fd792b2a3d9f9716b19e92c4f04a70995b8ce597d  pwa-security-core-v1.0.0-beta.1-test2-rc3.zip
+e1ece5d9145fa398829686e5023457c89bf36223a8e866b8766488796b5e3905  pwa-security-core-v1.0.0-beta.1-test3-rc1.zip
+252e914d7aa4ee3089f3fba8fef00b54e085b9ee47c6e5fff7803effeb2e7e66  pwa-security-core-v1.0.0-beta.1-test3-rc2.zip

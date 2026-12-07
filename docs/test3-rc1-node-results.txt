@@ -1,0 +1,98 @@
+
+> pwa-security-core@1.0.0-beta.1-test3-rc1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB
+ok 1 - attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB
+  ---
+  duration_ms: 3.777597
+  type: 'test'
+  ...
+# Subtest: settings bounded and invalid numbers rejected
+ok 2 - settings bounded and invalid numbers rejected
+  ---
+  duration_ms: 0.303076
+  type: 'test'
+  ...
+# Subtest: capacity reservation includes old active data and concurrent pending
+ok 3 - capacity reservation includes old active data and concurrent pending
+  ---
+  duration_ms: 0.643509
+  type: 'test'
+  ...
+# Subtest: 80% and 90% boundaries count reservations, commit/replacement/delete
+ok 4 - 80% and 90% boundaries count reservations, commit/replacement/delete
+  ---
+  duration_ms: 0.569054
+  type: 'test'
+  ...
+# Subtest: ledger and head validation fail closed on corrupt accounting
+ok 5 - ledger and head validation fail closed on corrupt accounting
+  ---
+  duration_ms: 0.583628
+  type: 'test'
+  ...
+# Subtest: pending bounds and count limit
+ok 6 - pending bounds and count limit
+  ---
+  duration_ms: 0.264897
+  type: 'test'
+  ...
+# Subtest: Web Crypto attachment AAD binds token, revision, ID, index
+ok 7 - Web Crypto attachment AAD binds token, revision, ID, index
+  ---
+  duration_ms: 17.187041
+  type: 'test'
+  ...
+# Subtest: password NFC and length
+ok 8 - password NFC and length
+  ---
+  duration_ms: 2.632207
+  type: 'test'
+  ...
+# Subtest: recovery format
+ok 9 - recovery format
+  ---
+  duration_ms: 5.970055
+  type: 'test'
+  ...
+# Subtest: AES roundtrip, AAD, tamper, IV
+ok 10 - AES roundtrip, AAD, tamper, IV
+  ---
+  duration_ms: 9.930066
+  type: 'test'
+  ...
+# Subtest: PBKDF2 deterministic
+ok 11 - PBKDF2 deterministic
+  ---
+  duration_ms: 334.563423
+  type: 'test'
+  ...
+# Subtest: same raw key identity across imports
+ok 12 - same raw key identity across imports
+  ---
+  duration_ms: 9.158748
+  type: 'test'
+  ...
+# Subtest: reservation callback precedes encryption and rejection stops seal
+ok 13 - reservation callback precedes encryption and rejection stops seal
+  ---
+  duration_ms: 3.552997
+  type: 'test'
+  ...
+# Subtest: invalid IV rejected
+ok 14 - invalid IV rejected
+  ---
+  duration_ms: 3.005481
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 423.063154

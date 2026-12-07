@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as C from '../src/crypto.js';
+test('same raw key identity across imports',async()=>{const raw=C.bytes(32);try{const a=await C.importKey(raw),b=await C.importKey(raw);assert.equal(C.keyIdentity(a),C.keyIdentity(b));assert.equal(a.extractable,false)}finally{raw.fill(0)}});
+test('reservation callback precedes encryption and rejection stops seal',async()=>{const k=await C.importKey(C.bytes(32)),iv=C.bytes(12);const v=await C.seal(k,C.encode(1),['test'],async(id,n)=>{assert.equal(id,C.keyIdentity(k));assert.equal(n,1);return iv});assert.deepEqual(v.iv,iv);assert.equal(C.decode(await C.open(k,v,['test'])),1);await assert.rejects(C.seal(k,C.encode(1),['test'],async()=>{throw Error('LIMIT')}),/LIMIT/)});
+test('invalid IV rejected',async()=>{const k=await C.importKey(C.bytes(32));await assert.rejects(C.open(k,{iv:new Uint8Array(11),cipher:new Uint8Array(16)},['test']),/CIPHER_FORMAT/)});

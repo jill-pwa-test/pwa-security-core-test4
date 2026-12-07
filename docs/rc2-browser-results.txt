@@ -1,0 +1,4 @@
+Browser execution incomplete: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://localhost:8765/tests/special.html
+Call log:
+  - navigating to "http://localhost:8765/tests/special.html", waiting until "load"
+

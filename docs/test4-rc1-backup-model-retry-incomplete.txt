@@ -1,0 +1,17 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc1 test:backup:model
+> node tests/backup-suite-model.mjs
+
+RUN B01 REQUIRED default and plain rejection
+PASS B01 REQUIRED default and plain rejection
+RUN B02 OPTIONAL explicit plain export/import; sensitive mixed refused
+PASS B02 OPTIONAL explicit plain export/import; sensitive mixed refused
+RUN B03 NONE plain default, encrypted safety exception
+PASS B03 NONE plain default, encrypted safety exception
+RUN B04 restore existing requires fresh safety backup and saved file
+PASS B04 restore existing requires fresh safety backup and saved file
+RUN B05 stale safety backup cannot authorize overwrite
+PASS B05 stale safety backup cannot authorize overwrite
+RUN B06 cross-window mutation invalidates prepared restore
+PASS B06 cross-window mutation invalidates prepared restore
+RUN B07 lock revokes candidate; restart reports persisted status

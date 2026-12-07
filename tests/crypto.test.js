@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as C from '../src/crypto.js';
+test('password NFC and length',()=>{assert.deepEqual(C.password('abcdefghijké'),C.password('abcdefghijke\u0301'));assert.throws(()=>C.password('short'))});
+test('recovery format',()=>{const b=C.bytes(32);assert.deepEqual(C.recovery(C.hex(b).match(/.{8}/g).join('-')),b);assert.throws(()=>C.recovery('Ａ'.repeat(64)))});
+test('AES roundtrip, AAD, tamper, IV',async()=>{const k=await C.importKey(C.bytes(32));assert.equal(k.extractable,false);const v=await C.seal(k,C.encode({a:1}),['id']);assert.deepEqual(C.decode(await C.open(k,v,['id'])),{a:1});await assert.rejects(C.open(k,v,['other']));const w=await C.seal(k,C.encode({a:1}),['id']);assert.notDeepEqual(v.iv,w.iv);v.cipher[0]^=1;await assert.rejects(C.open(k,v,['id']))});
+test('PBKDF2 deterministic',async()=>{const salt=C.bytes(16),p='example test password';const a=await C.derive(p,salt),b=await C.derive(p,salt);const v=await C.seal(a,C.encode(42),['x']);assert.equal(C.decode(await C.open(b,v,['x'])),42)});

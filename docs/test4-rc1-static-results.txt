@@ -1,0 +1,40 @@
+PASS demo/demo.js
+PASS docs/test3-rc2-session-test.cjs
+PASS src/attachment-layout.js
+PASS src/backup-capacity.js
+PASS src/backup-format.js
+PASS src/backup-policy.js
+PASS src/backup.js
+PASS src/core.js
+PASS src/crypto.js
+PASS src/history.js
+PASS src/legacy-migration.js
+PASS src/storage.js
+PASS sw.js
+PASS tests/attachment-layout.test.js
+PASS tests/attachment-manual.js
+PASS tests/attachments.js
+PASS tests/backup-manual.js
+PASS tests/backup-model-runner.mjs
+PASS tests/backup-suite-model.mjs
+PASS tests/backup-suite.js
+PASS tests/backup.test.js
+PASS tests/crypto.test.js
+PASS tests/legacy-fixture.js
+PASS tests/model/idb-model.mjs
+PASS tests/model-runner.mjs
+PASS tests/special.js
+PASS tests/test2.test.js
+PASS index.html inline-1
+PASS tests/backup-smoke.html inline-1
+PASS tests/backup-suite.html inline-1
+PASS tests/browser.html inline-1
+PASS unchanged docs/spec-baseline/DOC01_專案總覽.md
+PASS unchanged docs/spec-baseline/DOC02_正式需求規格書.md
+PASS unchanged docs/spec-baseline/DOC03_技術架構及功能介面.md
+PASS unchanged docs/spec-baseline/DOC04_原始程式基準及規格差異.md
+PASS unchanged docs/spec-baseline/DOC05_開發計畫.md
+PASS unchanged docs/spec-baseline/DOC06_測試及驗收計畫.md
+PASS unchanged docs/spec-baseline/DOC07_版本管理及維護制度.md
+PASS unchanged docs/spec-baseline/DOC08_待處理及待驗證事項.md
+PASS Service Worker cache list references existing files

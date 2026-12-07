@@ -1,0 +1,2 @@
+PASS B16 V1 to V2 upgrade preserves original encrypted record
+MODEL ONLY, not real browser/IndexedDB

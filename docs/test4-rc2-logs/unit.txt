@@ -1,0 +1,182 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc2 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB
+ok 1 - attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB
+  ---
+  duration_ms: 4.812221
+  type: 'test'
+  ...
+# Subtest: settings bounded and invalid numbers rejected
+ok 2 - settings bounded and invalid numbers rejected
+  ---
+  duration_ms: 0.513929
+  type: 'test'
+  ...
+# Subtest: capacity reservation includes old active data and concurrent pending
+ok 3 - capacity reservation includes old active data and concurrent pending
+  ---
+  duration_ms: 0.875063
+  type: 'test'
+  ...
+# Subtest: 80% and 90% boundaries count reservations, commit/replacement/delete
+ok 4 - 80% and 90% boundaries count reservations, commit/replacement/delete
+  ---
+  duration_ms: 0.425098
+  type: 'test'
+  ...
+# Subtest: ledger and head validation fail closed on corrupt accounting
+ok 5 - ledger and head validation fail closed on corrupt accounting
+  ---
+  duration_ms: 0.746563
+  type: 'test'
+  ...
+# Subtest: pending bounds and count limit
+ok 6 - pending bounds and count limit
+  ---
+  duration_ms: 0.438238
+  type: 'test'
+  ...
+# Subtest: Web Crypto attachment AAD binds token, revision, ID, index
+ok 7 - Web Crypto attachment AAD binds token, revision, ID, index
+  ---
+  duration_ms: 32.299338
+  type: 'test'
+  ...
+# Subtest: policy fails closed; NONE safety exception; forbidden plain
+ok 8 - policy fails closed; NONE safety exception; forbidden plain
+  ---
+  duration_ms: 2.21298
+  type: 'test'
+  ...
+# Subtest: encrypted ZIP round trip and hidden business IDs
+ok 9 - encrypted ZIP round trip and hidden business IDs
+  ---
+  duration_ms: 410.511267
+  type: 'test'
+  ...
+# Subtest: wrong password rejected, wrong host rejected
+ok 10 - wrong password rejected, wrong host rejected
+  ---
+  duration_ms: 434.551852
+  type: 'test'
+  ...
+# Subtest: unique backup identifiers and salts
+ok 11 - unique backup identifiers and salts
+  ---
+  duration_ms: 346.97195
+  type: 'test'
+  ...
+# Subtest: plain backup requires explicit confirmation and classifier
+ok 12 - plain backup requires explicit confirmation and classifier
+  ---
+  duration_ms: 4.771171
+  type: 'test'
+  ...
+# Subtest: modified ciphertext with corrected CRC still fails authenticated scan
+ok 13 - modified ciphertext with corrected CRC still fails authenticated scan
+  ---
+  duration_ms: 312.697672
+  type: 'test'
+  ...
+# Subtest: missing and extra ZIP entries rejected
+ok 14 - missing and extra ZIP entries rejected
+  ---
+  duration_ms: 473.360755
+  type: 'test'
+  ...
+# Subtest: bad path, duplicate, invalid ZIP and excessive entry refused
+ok 15 - bad path, duplicate, invalid ZIP and excessive entry refused
+  ---
+  duration_ms: 0.912518
+  type: 'test'
+  ...
+# Subtest: plain checksum detects corruption, not provenance
+ok 16 - plain checksum detects corruption, not provenance
+  ---
+  duration_ms: 6.027607
+  type: 'test'
+  ...
+# Subtest: legacy source original password encoding and recovery KDF
+ok 17 - legacy source original password encoding and recovery KDF
+  ---
+  duration_ms: 1700.916513
+  type: 'test'
+  ...
+# Subtest: password NFC and length
+ok 18 - password NFC and length
+  ---
+  duration_ms: 1.970041
+  type: 'test'
+  ...
+# Subtest: recovery format
+ok 19 - recovery format
+  ---
+  duration_ms: 8.128691
+  type: 'test'
+  ...
+# Subtest: AES roundtrip, AAD, tamper, IV
+ok 20 - AES roundtrip, AAD, tamper, IV
+  ---
+  duration_ms: 12.58006
+  type: 'test'
+  ...
+# Subtest: PBKDF2 deterministic
+ok 21 - PBKDF2 deterministic
+  ---
+  duration_ms: 372.509477
+  type: 'test'
+  ...
+# Subtest: ISO database namespace
+ok 22 - ISO database namespace
+  ---
+  duration_ms: 3.124657
+  type: 'test'
+  ...
+# Subtest: ISO direct connection rejects old namespace
+ok 23 - ISO direct connection rejects old namespace
+  ---
+  duration_ms: 6.196026
+  type: 'test'
+  ...
+# Subtest: ISO legacy source restricted
+ok 24 - ISO legacy source restricted
+  ---
+  duration_ms: 0.569362
+  type: 'test'
+  ...
+# Subtest: ISO storage keys
+ok 25 - ISO storage keys
+  ---
+  duration_ms: 0.161088
+  type: 'test'
+  ...
+# Subtest: same raw key identity across imports
+ok 26 - same raw key identity across imports
+  ---
+  duration_ms: 28.820238
+  type: 'test'
+  ...
+# Subtest: reservation callback precedes encryption and rejection stops seal
+ok 27 - reservation callback precedes encryption and rejection stops seal
+  ---
+  duration_ms: 4.306214
+  type: 'test'
+  ...
+# Subtest: invalid IV rejected
+ok 28 - invalid IV rejected
+  ---
+  duration_ms: 3.216844
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3805.30501

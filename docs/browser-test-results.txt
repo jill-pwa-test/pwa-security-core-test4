@@ -1,0 +1,1 @@
+D: Chromium 144 via Playwright launched, but navigation to local HTTP test server returned net::ERR_BLOCKED_BY_ADMINISTRATOR. No browser assertions executed. Previous timeout root cause not proven. No policy bypass attempted.

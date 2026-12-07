@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {databaseName,assertDatabaseName,legacyName,storageKey,PREFIX} from '../src/test-environment.js';import {connect} from '../src/storage.js';import {installModel} from './model/idb-model.mjs';
+test('ISO database namespace',()=>{assert.equal(databaseName('demo'),PREFIX+'demo');assert.equal(databaseName(PREFIX+'demo'),PREFIX+'demo');assert.throws(()=>assertDatabaseName('test3rc1:demo'))});
+test('ISO direct connection rejects old namespace',async()=>{installModel();await assert.rejects(connect('test3rc1:demo'),/TEST_DB_SCOPE/);const db=await connect(databaseName('demo'));assert.equal(db.version,2);db.close()});
+test('ISO legacy source restricted',()=>{assert.throws(()=>legacyName('/finance-manager/'));assert.equal(legacyName('/virtual-test4-12345678-1234-1234-1234-123456789abc'),PREFIX+'legacy:/virtual-test4-12345678-1234-1234-1234-123456789abc')});
+test('ISO storage keys',()=>assert.equal(storageKey('manual-attachment:last-session'),PREFIX+'manual-attachment:last-session'));

@@ -1,0 +1,128 @@
+
+> pwa-security-core@1.0.0-beta.1-test3-rc2 test:model
+> node tests/model-runner.mjs all
+
+MODEL regression
+PASS fresh DB
+PASS encrypted record
+PASS change locks
+PASS old password rejected
+PASS data after change
+PASS data after reset
+PASS old recovery rejected
+PASS data after replacement
+PASS revision conflict
+PASS cross-window epoch rejected
+PASS locked read rejected
+PASS settings change locks
+PASS rotation locks
+PASS data after rotation
+PASS recovery after rotation
+DONE 15
+MODEL special 1
+rc3 batch 1
+RUN A01 格式錯誤不計次
+PASS A01 格式錯誤不計次
+RUN A02 五次錯誤及重開限制
+PASS A02 五次錯誤及重開限制
+RUN A03 時間倒退保護（模擬持久時間）
+PASS A03 時間倒退保護（模擬持久時間）
+RUN A04 密文及 AAD 異常
+PASS A04 密文及 AAD 異常
+RUN A05 IV 帳冊與失敗寫入消耗
+PASS A05 IV 帳冊與失敗寫入消耗
+RUN A06 IV 重複強制碰撞
+PASS A06 IV 重複強制碰撞
+RUN A07 使用上限
+PASS A07 使用上限
+DONE PASS 7 FAIL 0
+
+MODEL special 2
+rc3 batch 2
+RUN B01 正常輪替及雙憑證
+PASS B01 正常輪替及雙憑證
+RUN B02 候選寫入中斷及復原
+PASS B02 候選寫入中斷及復原
+RUN B03 最終交易容量錯誤模擬及原子性
+PASS B03 最終交易容量錯誤模擬及原子性
+DONE PASS 3 FAIL 0
+
+MODEL special 3
+rc3 batch 3
+RUN C01 雙實例版本競爭
+PASS C01 雙實例版本競爭
+RUN C02 持久 epoch 撤銷
+PASS C02 持久 epoch 撤銷
+RUN C03 獨立資料庫
+PASS C03 獨立資料庫
+RUN C04 鎖定寫入失敗
+PASS C04 鎖定寫入失敗
+RUN C05 非同步寫入撤銷
+PASS C05 非同步寫入撤銷
+RUN C06 異常資料庫標記
+PASS C06 異常資料庫標記
+DONE PASS 6 FAIL 0
+
+MODEL special 4
+rc3 batch 4
+RUN D01 原子清理及新資料完整
+PASS D01 原子清理及新資料完整
+RUN D02 清理失敗回滾及接續
+PASS D02 清理失敗回滾及接續
+RUN D03 80% 次數提醒及上限
+PASS D03 80% 次數提醒及上限
+RUN D04 80% 位元組提醒及上限
+PASS D04 80% 位元組提醒及上限
+DONE PASS 4 FAIL 0
+
+MODEL attachment batch 1
+RUN E01 小檔、空檔、名稱與 MIME
+PASS E01 小檔、空檔、名稱與 MIME
+RUN E02 4 MiB／4 MiB+1 分段邊界
+PASS E02 4 MiB／4 MiB+1 分段邊界
+RUN E03 用量、替換、刪除統計
+PASS E03 用量、替換、刪除統計
+RUN E04 單檔、總容量、精確上限
+PASS E04 單檔、總容量、精確上限
+RUN E05 80%／90% 提醒及設定持久化
+PASS E05 80%／90% 提醒及設定持久化
+RUN E06 鎖定拒絕附件 API
+PASS E06 鎖定拒絕附件 API
+RUN E07 版本衝突及刪除保護
+PASS E07 版本衝突及刪除保護
+RUN E08 實際密文、分段及 AAD 交換
+PASS E08 實際密文、分段及 AAD 交換
+DONE PASS 8 FAIL 0
+MODEL attachment batch 2
+RUN F01 容量預留跨實例競爭
+PASS F01 容量預留跨實例競爭
+RUN F02 候選分段寫入 quota 模擬
+PASS F02 候選分段寫入 quota 模擬
+RUN F03 最終 head 寫入錯誤及回滾
+PASS F03 最終 head 寫入錯誤及回滾
+RUN F04 鎖定中斷、重開及候選復原
+PASS F04 鎖定中斷、重開及候選復原
+RUN F05 主動取消候選，舊寫入者不可提交
+PASS F05 主動取消候選，舊寫入者不可提交
+RUN F06 容量帳冊異常停止寫入
+PASS F06 容量帳冊異常停止寫入
+RUN F07 缺少分段及密文損毀隔離
+PASS F07 缺少分段及密文損毀隔離
+RUN F08 逐段讀取、暫存清除與鎖定撤銷
+PASS F08 逐段讀取、暫存清除與鎖定撤銷
+RUN F09 讀取中替換，不回傳混合資料
+PASS F09 讀取中替換，不回傳混合資料
+DONE PASS 9 FAIL 0
+MODEL attachment batch 3
+RUN G01 多附件及紀錄輪替、舊分段清理
+PASS G01 多附件及紀錄輪替、舊分段清理
+RUN G02 輪替分段中斷，候選續作
+PASS G02 輪替分段中斷，候選續作
+RUN G03 輪替最終 quota 錯誤，原子回滾
+PASS G03 輪替最終 quota 錯誤，原子回滾
+RUN G04 輪替候選損毀停止，保留舊資料
+PASS G04 輪替候選損毀停止，保留舊資料
+RUN G05 候選未提交時禁止啟動輪替
+PASS G05 候選未提交時禁止啟動輪替
+DONE PASS 5 FAIL 0
+MODEL ONLY, not real IndexedDB/browser, failed groups/cases: 0

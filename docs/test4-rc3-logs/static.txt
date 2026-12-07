@@ -1,0 +1,37 @@
+PASS demo/demo.js
+PASS src/attachment-layout.js
+PASS src/backup-capacity.js
+PASS src/backup-format.js
+PASS src/backup-policy.js
+PASS src/backup.js
+PASS src/core.js
+PASS src/crypto.js
+PASS src/history.js
+PASS src/legacy-migration.js
+PASS src/storage.js
+PASS src/test-environment.js
+PASS sw.js
+PASS tests/attachment-layout.test.js
+PASS tests/attachment-manual.js
+PASS tests/attachments.js
+PASS tests/backup-manual.js
+PASS tests/backup-model-runner.mjs
+PASS tests/backup-suite-model.mjs
+PASS tests/backup-suite.js
+PASS tests/backup.test.js
+PASS tests/crypto.test.js
+PASS tests/isolation.test.js
+PASS tests/legacy-fixture.js
+PASS tests/model/idb-model.mjs
+PASS tests/model-runner.mjs
+PASS tests/safety-fingerprint.test.js
+PASS tests/safety-model-runner.mjs
+PASS tests/safety-suite.js
+PASS tests/special.js
+PASS tests/test2.test.js
+JS/MJS 31 PASS
+HTML inline scripts 5 PASS
+SW precache 29 PASS (static paths only)
+DB and namespace unchanged; crypto/history/legacy/policy/capacity/format/attachment modules unchanged
+Original rc2 SHA-256 PASS
+Browser launch succeeded, navigation http://127.0.0.1:8765/index.html failed net::ERR_BLOCKED_BY_ADMINISTRATOR; no browser tests run

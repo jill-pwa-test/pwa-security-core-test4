@@ -1,0 +1,12 @@
+
+PASS backup
+PASS prepare
+PASS candidate invisible
+PASS restored record
+PASS restored attachment
+PASS history
+PASS history backup
+PASS write mapped dataset
+PASS rotate mapped
+PASS rotate history
+DONE 10

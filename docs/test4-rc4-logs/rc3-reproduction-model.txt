@@ -1,0 +1,4 @@
+short hidden -> commit REVOKED
+state UNLOCKED record {"value":{"n":2},"revision":2} jobs [{"id":"3ce49344-085d-4d94-ab44-54799f9b4970","state":"READY","dataset":"base"}]
+reprepare BUSY
+lock/unlock -> commit RESTORE_CONFIRMATION

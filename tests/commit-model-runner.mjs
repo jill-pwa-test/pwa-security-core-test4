@@ -1,0 +1,1 @@
+import {installModel} from './model/idb-model.mjs';import {runCommit} from './commit-suite.js';installModel();globalThis.document={hidden:false,addEventListener(){}};globalThis.__commitModel=true;const r=await runCommit();console.log('MODEL ONLY: no real UI/background/IndexedDB');process.exitCode=r.fail||r.pending?1:0;

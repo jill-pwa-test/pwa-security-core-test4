@@ -1,0 +1,26 @@
+// Executes the actual backup-manual.js handlers in a small DOM/transaction model.
+// Not a browser, real IndexedDB, native file chooser, or real background test.
+import {installModel} from './model/idb-model.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+installModel();
+const html=await fs.readFile(new URL('./backup-manual.html',import.meta.url),'utf8'),elements=new Map(),docEvents=new Map(),blobs=new Map();
+class Element{constructor(id){this.id=id;this.textContent='';this.value='';this.checked=false;this.disabled=false;this.files=[];this.children=[];this.style={};this.listeners=new Map()}append(a){this.children.push(a)}addEventListener(e,fn){if(!this.listeners.has(e))this.listeners.set(e,[]);this.listeners.get(e).push(fn)}async dispatch(e){for(const f of this.listeners.get(e)||[])await f({isTrusted:false})}async click(){if(this.disabled)throw Error('disabled '+this.id);return this.onclick?.()}}
+for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))elements.set(id,new Element(id));const actionIds=[...html.matchAll(/<button id="([^"]+)" data-action/g)].map(m=>m[1]);
+globalThis.document={hidden:false,getElementById:id=>elements.get(id),createElement:id=>new Element(id),querySelectorAll:s=>[...new Set([...actionIds,...(s.includes('#target')?['target','saved','sourceId',...(s.includes('#overwrite')?['overwrite','legacySnapshot']:[])]:[])])].map(id=>elements.get(id)),addEventListener(e,fn){if(!docEvents.has(e))docEvents.set(e,[]);docEvents.get(e).push(fn)}};
+globalThis.location={href:'https://model.invalid/tests/backup-manual.html',search:'',origin:'https://model.invalid'};globalThis.history={replaceState(a,b,u){location.href=u.href;location.search=u.search}};globalThis.matchMedia=()=>({matches:false});
+URL.createObjectURL=b=>{const u='blob:model/'+crypto.randomUUID();blobs.set(u,b);return u};URL.revokeObjectURL=u=>blobs.delete(u);
+const $=id=>elements.get(id),out=()=>$('out').textContent,wait=ms=>new Promise(r=>setTimeout(r,ms)),last=x=>out().split('\n').filter(s=>s.includes(x)).at(-1);
+async function until(fn){for(let i=0;i<100;i++){if(fn())return;await wait(20)}throw Error('UI condition did not settle: '+$('eligibility').textContent)}
+async function click(id){await until(()=>!$(id).disabled);await $(id).click();assert.ok(last('OK '+id),out());assert.ok(!last('拒絕／失敗 '+id),out())}
+async function choose(f,s){$('target').files=[f];$('saved').files=[s];await $('target').dispatch('change');await $('saved').dispatch('change')}
+async function download(id){await click(id);return blobs.get($('downloads').children.at(-1).href)}
+async function prepare(){await click('prepare');await until(()=>$('eligibility').textContent.includes('候選有效')&&!$('overwrite').disabled);assert.ok($('commit').disabled);assert.equal($('overwrite').checked,false)}
+async function authorize(){assert.equal($('overwrite').disabled,false);$('overwrite').checked=true;await $('overwrite').dispatch('change');assert.equal($('commit').disabled,false)}
+async function read(n){await click('read');assert.ok(last('OK read').includes('"n":'+n),out())}
+async function hide(v){document.hidden=v;for(const fn of docEvents.get('visibilitychange')||[])await fn();await wait(30)}
+await import('./backup-manual.js');await click('setup');await click('sample');await read(1);const f=await download('encrypted');await click('sample');await read(2);const s=await download('safety');await choose(f,s);await prepare();await authorize();await hide(true);assert.ok($('commit').disabled&&!$('overwrite').checked);await hide(false);await until(()=>$('eligibility').textContent.includes('候選無提交資格'));await read(2);await click('status');assert.ok(last('OK status').includes('"state":"READY"'));console.log('PASS UI-M01 hidden event revokes eligibility, preserves READY and original record');
+await prepare();await authorize();await click('lock');assert.ok($('commit').disabled&&!$('overwrite').checked);await click('setup');await click('status');assert.equal((last('OK status').match(/"state":"READY"/g)||[]).length,2);await read(2);console.log('PASS UI-M02 lock/unlock does not adopt previous candidates');
+await prepare();await authorize();await click('commit');assert.ok(last('提交診斷').includes('"authorized":true'));assert.ok(last('OK commit').includes('"requiresLogin":true'));assert.ok($('commit').disabled&&!$('overwrite').checked);await click('setup');await read(1);await click('attachmentContent');assert.ok(last('OK attachmentContent').includes('"matchesVirtualSample":true'));await click('history');assert.ok(last('OK history').includes('"id":"base"'));await click('status');assert.equal((last('OK status').match(/"state":"READY"/g)||[]).length,2);assert.ok(last('OK status').includes('"state":"VERIFIED"'));console.log('PASS UI-M03 actual page handlers authorize, commit, unlock, verify attachment, preserve old READY and history');
+await click('sample');await read(2);const s2=await download('safety');await choose(f,s2);await prepare();await authorize();$('saved').files=[s];await $('saved').dispatch('change');await until(()=>$('eligibility').textContent.includes('選取的檔案'));assert.ok($('commit').disabled&&!$('overwrite').checked);await read(2);console.log('PASS UI-M04 changed selected file revokes UI authorization, preserves current data');
+console.log('DONE PASS 4 FAIL 0; DOM/transaction model only');

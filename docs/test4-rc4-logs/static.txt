@@ -1,0 +1,8 @@
+JavaScript/MJS syntax 34/34 PASS
+Optional Python browser runner syntax 1/1 PASS (execution blocked; not browser proof)
+HTML local links 15/15 and inline JS syntax PASS
+SW precache assets 31/31 PASS
+SW cache version / no cache deletion PASS
+VERSION/package/manifest identity and scope PASS
+Schema/crypto/backup/history/isolation/attachment modules 10/10 byte-identical
+All original files retained; all original documentation byte-identical

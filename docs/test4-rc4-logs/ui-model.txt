@@ -1,0 +1,9 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc4 test:commit:ui:model
+> node tests/commit-ui-model.mjs
+
+PASS UI-M01 hidden event revokes eligibility, preserves READY and original record
+PASS UI-M02 lock/unlock does not adopt previous candidates
+PASS UI-M03 actual page handlers authorize, commit, unlock, verify attachment, preserve old READY and history
+PASS UI-M04 changed selected file revokes UI authorization, preserves current data
+DONE PASS 4 FAIL 0; DOM/transaction model only

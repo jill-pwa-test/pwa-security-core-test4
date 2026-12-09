@@ -1,0 +1,37 @@
+Base 111 files
+Modified 10
+Added 18
+Removed 0
+Total 129
+
+MODIFIED
+README.md
+VERSION
+index.html
+manifest.webmanifest
+package.json
+src/core.js
+sw.js
+tests/backup-manual.html
+tests/backup-manual.js
+tests/safety-suite.html
+
+ADDED
+docs/test4-rc4-logs/backup-model.txt
+docs/test4-rc4-logs/browser-launch.txt
+docs/test4-rc4-logs/browser-ui.txt
+docs/test4-rc4-logs/commit-model-initial-incomplete.txt
+docs/test4-rc4-logs/commit-model.txt
+docs/test4-rc4-logs/file-diff.txt
+docs/test4-rc4-logs/node.txt
+docs/test4-rc4-logs/rc3-reproduction-model.txt
+docs/test4-rc4-logs/regression-model.txt
+docs/test4-rc4-logs/safety-model.txt
+docs/test4-rc4-logs/static.txt
+docs/test4-rc4-logs/ui-model.txt
+docs/test4-rc4-status.md
+tests/commit-model-runner.mjs
+tests/commit-suite.html
+tests/commit-suite.js
+tests/commit-ui-browser.py
+tests/commit-ui-model.mjs

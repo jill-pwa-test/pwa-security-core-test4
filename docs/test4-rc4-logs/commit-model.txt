@@ -1,0 +1,46 @@
+
+> pwa-security-core@1.0.0-beta.1-test4-rc4 test:commit:model
+> node tests/commit-model-runner.mjs
+
+RUN BC01 same-session authorized API commit
+PASS BC01 same-session authorized API commit
+RUN BC02 no explicit authorization
+PASS BC02 no explicit authorization
+RUN BC03 mismatched token
+PASS BC03 mismatched token
+RUN BC04 concurrent busy rejection
+PASS BC04 concurrent busy rejection
+RUN BC05 missing candidate
+PASS BC05 missing candidate
+RUN BC06 READY is not eligibility
+PASS BC06 READY is not eligibility
+RUN BC07 manual lock revokes
+PASS BC07 manual lock revokes
+RUN BC08 idle expiry model only
+PASS BC08 idle expiry model only
+RUN BC09 background visibility model only
+PASS BC09 background visibility model only
+RUN BC10 short visibility then reprepare model only
+PASS BC10 short visibility then reprepare model only
+RUN BC11 fresh instance (not actual browser close)
+PASS BC11 fresh instance (not actual browser close)
+RUN BC12 unlock does not adopt persisted candidate
+PASS BC12 unlock does not adopt persisted candidate
+RUN BC13 safety revalidation after lock
+PASS BC13 safety revalidation after lock
+RUN BC14 stale candidate after write
+PASS BC14 stale candidate after write
+RUN BC15 stale after eligibility in second instance
+PASS BC15 stale after eligibility in second instance
+RUN BC16 exact Boolean authorization API only
+PASS BC16 exact Boolean authorization API only
+RUN BC17 bounded diagnostics
+PASS BC17 bounded diagnostics
+RUN BC18 actual API switch and post-login verification
+PASS BC18 actual API switch and post-login verification
+RUN BC19 preserve old candidate and original history
+PASS BC19 preserve old candidate and original history
+RUN BC20 consecutive restore
+PASS BC20 consecutive restore
+DONE PASS 20 FAIL 0 PENDING 0
+MODEL ONLY: no real UI/background/IndexedDB

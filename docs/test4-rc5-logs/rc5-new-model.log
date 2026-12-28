@@ -1,0 +1,38 @@
+✔ RC5-F01 reject non-Blob with bounded reason (3.173736ms)
+✔ RC5-F02 reject tiny Blob (0.31881ms)
+✔ RC5-F03 reject oversized without allocation (0.387804ms)
+✔ RC5-F04 reject invalid size (0.233341ms)
+✔ RC5-F05 stable bounded slice (4.992574ms)
+✔ RC5-F06 refuse range outside file (0.713453ms)
+✔ RC5-F07 refuse short read (0.515426ms)
+✔ RC5-F08 refuse slice error with stage (0.734085ms)
+✔ RC5-F09 refuse changing size (0.346741ms)
+✔ RC5-F10 stable safety fingerprint compatible rc4 formula (421.485016ms)
+✔ RC5-F11 input references captured exactly once and immutable (0.56433ms)
+✔ RC5-F12 core stage propagated without database access (1.081558ms)
+✔ RC5-ST01 missing expected existing never creates (11.510814ms)
+✔ RC5-ST02 existing empty refuses setup (19.771938ms)
+✔ RC5-ST03 new distinct fixture and existing reopens without recreation (870.929164ms)
+✔ RC5-ST04 explicit existing refuses V1 without upgrade (1.905238ms)
+✔ RC5-ST05 inventory failure is not silently treated as missing (0.276747ms)
+✔ RC5-ST06 fallback aborts creation in MODEL only (0.469827ms)
+✔ RC5-ST07 persisted is advisory and persist never called (0.236566ms)
+✔ RC5-T01 independent diagnostics refuses missing confirmation (3.493888ms)
+✔ RC5-T02 independent diagnostics repeated real Blob reads, no database (937.879648ms)
+✔ RC5-T03 malformed input stops before scan (0.456507ms)
+✔ RC5-INT model before-staging (0.375305ms)
+✔ RC5-INT model prepare-record (0.154342ms)
+✔ RC5-INT model prepare-attachment-part (0.278719ms)
+✔ RC5-INT model prepare-attachment-head (0.20653ms)
+✔ RC5-INT model prepare-ready (0.116665ms)
+✔ RC5-INT model commit-before-pointer (0.207112ms)
+✔ RC5-INT model commit-after-pointer (0.25224ms)
+✔ RC5-T04 unknown injection point refused in pure model (0.637089ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1585.163698

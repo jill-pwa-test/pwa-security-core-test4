@@ -1,3 +1,4 @@
+import {storagePersistence} from '../src/storage-persistence.js';
 import {storageKey as scopedKey} from '../src/test-environment.js';
 import {SecurityCore} from '../src/core.js';import {MiB} from '../src/attachment-layout.js';import {hex} from '../src/crypto.js';
 const $=id=>document.getElementById(id),url=new URL(location.href);
@@ -5,23 +6,24 @@ const valid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-
 const storageKey=scopedKey('manual-attachment:last-session');
 let saved=null,storageWarning='';try{saved=localStorage.getItem(storageKey)}catch{storageWarning='；無法讀取最近識別，請手動保存識別'}
 const explicit=url.searchParams.get('session');
-let id=valid(explicit)?explicit:explicit===null&&valid(saved)?saved:null;
-function navigate(value){if(!valid(value)){$('sessionNotice').textContent='識別格式無效，未切換資料庫';return}if(busy){$('sessionNotice').textContent='有操作進行中，請先完成或鎖定';return}if(core&&!['LOCKED','UNINITIALIZED','SECURITY_ERROR','RATE_LIMITED'].includes(core.getSecurityState())){ $('sessionNotice').textContent='請先鎖定再切換資料庫';return}const next=new URL(location.href);next.searchParams.set('session',value);location.replace(next.href)}
+const freshRequest=explicit===null&&url.searchParams.get('fresh')==='1';
+let id=valid(explicit)?explicit:explicit===null&&!freshRequest&&valid(saved)?saved:null;let freshAllowed=!id&&(freshRequest||explicit===null&&saved===null),ready=false;
+function navigate(value){if(value!==null&&!valid(value)){$('sessionNotice').textContent='識別格式無效，未切換資料庫';return}if(busy){$('sessionNotice').textContent='有操作進行中，請先完成或鎖定';return}if(core&&!['LOCKED','UNINITIALIZED','SECURITY_ERROR','RATE_LIMITED'].includes(core.getSecurityState())){ $('sessionNotice').textContent='請先鎖定再切換資料庫';return}const next=new URL(location.href);next.searchParams.delete('fresh');if(value===null){next.searchParams.delete('session');next.searchParams.set('fresh','1')}else next.searchParams.set('session',value);location.replace(next.href)}
 let core=null,busy=false;
 $('openSession').onclick=()=>navigate($('sessionInput').value.trim());
-$('newSession').onclick=()=>navigate(crypto.randomUUID());
-if(!id&&explicit!==null){$('sessionNotice').textContent='網址識別無效，請輸入有效識別或建立新識別'+storageWarning;throw Error('INVALID_SESSION')}
+$('newSession').onclick=()=>navigate(null);
+if(!id&&!freshAllowed){$('sessionNotice').textContent='網址識別無效，請輸入有效識別或建立新識別'+storageWarning;throw Error('INVALID_SESSION')}
 if(!id)id=crypto.randomUUID();
-url.searchParams.set('session',id);history.replaceState(null,'',url);
-try{localStorage.setItem(storageKey,id)}catch{storageWarning='；無法保存最近識別，請手動保存識別'}
+url.searchParams.delete('fresh');url.searchParams.set('session',id);history.replaceState(null,'',url);
+function remember(){try{localStorage.setItem(storageKey,id)}catch{storageWarning='；無法保存最近識別，請手動保存識別'}}
 $('sessionNotice').textContent='目前識別已選定'+storageWarning;$('sessionInput').value=id;$('shared').href=url.href;$('session').textContent='虛擬測試識別：'+id;
 busy=true;core=new SecurityCore('manual-attachment-'+id);const password='virtual manual attachment only',recovery=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('public-test-fixture:'+id))));let paused=null;
 const message=x=>{$('status').textContent=x};const detail=x=>{if(core.getSecurityState()==='UNLOCKED'&&!document.hidden)$('detail').textContent=typeof x==='string'?x:JSON.stringify(x,null,2)};
 core.onPrivacy=hidden=>{$('private').hidden=hidden;if(hidden){$('detail').textContent='';message('已遮蔽');if(paused){paused();paused=null}}};core.onAttachmentUsageWarning=v=>{message(v.critical?'容量達 90%':'容量達 80%')};
-function paint(){const state=core.getSecurityState();$('private').hidden=state!=='UNLOCKED'||document.hidden;if($('private').hidden)$('detail').textContent='';$('init').disabled=state!=='UNINITIALIZED';$('unlock').disabled=state==='UNINITIALIZED';message(state==='UNINITIALIZED'?'此識別尚無帳號；如需建立，請確認識別後手動建立虛擬帳號':state)}
+function paint(){const state=core.getSecurityState();$('private').hidden=!ready||state!=='UNLOCKED'||document.hidden;if($('private').hidden)$('detail').textContent='';$('init').disabled=!freshAllowed;$('unlock').disabled=!ready||!['LOCKED','RATE_LIMITED'].includes(state);$('lock').disabled=!ready;$('rotation').disabled=!ready;message(freshAllowed?'新識別尚未建立；請明確建立虛擬帳號':state)}
 async function refresh(){const u=await core.getAttachmentUsage();detail({bytes:u.bytes,cipherBytes:u.cipherBytes,reservedBytes:u.reservedBytes,reservedCipherBytes:u.reservedCipherBytes,limit:u.limit,fileLimit:u.fileLimit,count:u.count,warning:u.warning,critical:u.critical,pending:u.pending,originEstimate:u.estimate,attachments:await core.secureAttachmentList()});return u}
-function bind(id,fn){$(id).onclick=async()=>{if(busy){message('有操作進行中');return}busy=true;try{await fn();if(core.getSecurityState()!=='UNLOCKED')paint()}catch(e){message(e.name+': '+e.message)}finally{busy=false}}}
-await core.initialize();busy=false;$('lock').disabled=false;$('rotation').disabled=false;paint();bind('init',async()=>{if(core.getSecurityState()!=='UNINITIALIZED'||!confirm('確認只在目前識別建立虛擬帳號？'))return;await core.createAccount({name:'virtual manual',password,confirmation:password,recoveryKey:recovery,recoveryConfirmation:recovery});paint()});bind('unlock',async()=>{await core.unlock(password);paint();await refresh()});$('lock').onclick=async()=>{try{if(paused){paused();paused=null}await core.lock();paint()}catch(e){message(e.message)}};bind('rotation',async()=>{await core.rotateDEK({password,recoveryKey:recovery});paint()});
+function bind(id,fn){$(id).onclick=async()=>{if(busy||(!ready&&id!=='init')){message('尚未開啟有效測試環境或有操作進行中');return}busy=true;try{await fn();if(core.getSecurityState()!=='UNLOCKED')paint()}catch(e){message(e.name+': '+e.message)}finally{busy=false;if(!ready)paint()}}}
+if(!freshAllowed){try{await core.initialize({intent:'existing'});ready=true;remember()}catch(e){$('sessionNotice').textContent='停止：'+e.message+'；保留原識別，不重新初始化。'}}busy=false;paint();const persistence=await storagePersistence();$('sessionNotice').textContent+='；儲存狀態 '+persistence.status+'，仍須保留備份。';bind('init',async()=>{if(!freshAllowed||!confirm('確認只在新識別建立虛擬帳號？'))return;freshAllowed=false;await core.initialize({intent:'new'});await core.createAccount({name:'virtual manual',password,confirmation:password,recoveryKey:recovery,recoveryConfirmation:recovery});ready=true;remember();paint()});bind('unlock',async()=>{await core.unlock(password);paint();await refresh()});$('lock').onclick=async()=>{try{if(paused){paused();paused=null}await core.lock();paint()}catch(e){message(e.message)}};bind('rotation',async()=>{await core.rotateDEK({password,recoveryKey:recovery});paint()});
 const attachmentId=()=>$('id').value;function makeBlob(pause=false){const n=Math.round(Number($('size').value)*MiB);if(!Number.isSafeInteger(n)||n<0||n>8*MiB||pause&&n<=4*MiB)throw Error('請輸入 0～8 MiB；暫停測試須大於 4 MiB');const b=new Uint8Array(n);for(let i=0;i<n;i++)b[i]=i%251;if(!pause)return new Blob([b]);class PausedBlob extends Blob{slice(start,end){const part=super.slice(start,end);if(start!==MiB)return part;return {arrayBuffer:async()=>{message('第二段暫停；第一段已持久化。可強制關閉或切換視窗。');await new Promise(r=>paused=r);paused=null;return part.arrayBuffer()}}}}return new PausedBlob([b])}
 async function write(pause){const id=attachmentId(),old=(await core.secureAttachmentList()).find(x=>x.id===id);await core.secureAttachmentWrite(id,makeBlob(pause),old?.revision||0);const u=await refresh();message('提交完成'+(u.critical?'；容量達 90%':u.warning?'；容量達 80%':''))}
 bind('write',()=>write(false));bind('pause',()=>write(true));$('resume').onclick=()=>{if(paused){paused();paused=null;message('繼續寫入')}};

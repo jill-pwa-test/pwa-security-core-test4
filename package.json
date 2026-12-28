@@ -1,6 +1,6 @@
 {
   "name": "pwa-security-core",
-  "version": "1.0.0-beta.1-test4-rc4",
+  "version": "1.0.0-beta.1-test4-rc5",
   "type": "module",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "test:backup:model": "node tests/backup-suite-model.mjs",
     "test:safety:model": "node tests/safety-model-runner.mjs",
     "test:commit:model": "node tests/commit-model-runner.mjs",
-    "test:commit:ui:model": "node tests/commit-ui-model.mjs"
+    "test:commit:ui:model": "node tests/commit-ui-model.mjs",
+    "test:rc5:interruption:model": "node tests/rc5-interruption-harness-model.mjs"
   }
 }

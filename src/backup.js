@@ -1,3 +1,4 @@
+import {zipInputSize,zipSlice} from './backup-input.js';
 import * as C from './crypto.js';import {ZipWriter,readZip,digest,pack,unpack} from './backup-format.js';import {LIMITS,capacity} from './backup-capacity.js';import {checkItem,importMode} from './backup-policy.js';
 const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 const exact=(o,ks)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===ks.slice().sort().join('|');
@@ -26,4 +27,4 @@ export async function sameFile(a,b,guard=async()=>{}){if(!(a instanceof Blob)||!
 
 // Bounded-memory file fingerprint: SHA-256 of the domain-separated size and ordered SHA-256 chunk digests.
 // Not the conventional SHA-256 of the entire ZIP; covers every byte and its position.
-export async function fileFingerprint(file,guard=async()=>{}){if(!(file instanceof Blob)||file.size<22||file.size>LIMITS.zip)throw Error('ZIP_LIMIT');const hashes=[];for(let i=0;i<file.size;i+=LIMITS.chunk){await guard();hashes.push(await digest(new Uint8Array(await file.slice(i,i+LIMITS.chunk).arrayBuffer())))}await guard();return digest(C.encode(['safety-file-v1',file.size,LIMITS.chunk,hashes]))}
+export async function fileFingerprint(file,guard=async()=>{}){const size=zipInputSize(file,'FILE_FINGERPRINT'),hashes=[];for(let i=0;i<size;i+=LIMITS.chunk){await guard();hashes.push(await digest(await zipSlice(file,size,i,Math.min(LIMITS.chunk,size-i),'FILE_FINGERPRINT')))}await guard();return digest(C.encode(['safety-file-v1',size,LIMITS.chunk,hashes]))}

@@ -1,0 +1,28 @@
+Source ZIP CRC PASS; 129 files; SHA256 47ceb6c88b18ced79f65da04599b7596a9384c04e795b5c78790e85924d8ea93
+Original docs byte identical: 79 ; independent formal source: 8 / 8
+JS/MJS syntax PASS: 46 ; Python syntax PASS
+SW cache members: 41 all exist; no cache delete/unregister
+Manifest identity, scope, start URL preserved; version rc5 consistent
+Capacity, cryptography, backup policy, legacy, history, attachment layout, test scope unchanged
+Atomic commit transaction and post-commit invalidation unchanged; no core fault injection
+Changed original files:
+README.md
+VERSION
+demo/demo.js
+demo/index.html
+index.html
+manifest.webmanifest
+package.json
+src/backup-format.js
+src/backup.js
+src/core.js
+src/storage.js
+sw.js
+tests/attachment-manual.js
+tests/backup-manual.html
+tests/backup-manual.js
+tests/commit-suite.html
+tests/model/idb-model.mjs
+tests/safety-suite.html
+All source paths retained: 129
+New files: 27

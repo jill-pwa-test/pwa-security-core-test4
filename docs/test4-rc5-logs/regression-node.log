@@ -1,0 +1,37 @@
+✔ attachment plan exact 0 / 4MiB / 4MiB+1 / 8MiB (8.514184ms)
+✔ settings bounded and invalid numbers rejected (3.176461ms)
+✔ capacity reservation includes old active data and concurrent pending (0.639382ms)
+✔ 80% and 90% boundaries count reservations, commit/replacement/delete (0.273361ms)
+✔ ledger and head validation fail closed on corrupt accounting (44.072065ms)
+✔ pending bounds and count limit (0.411509ms)
+✔ Web Crypto attachment AAD binds token, revision, ID, index (21.440029ms)
+✔ policy fails closed; NONE safety exception; forbidden plain (46.762229ms)
+✔ encrypted ZIP round trip and hidden business IDs (699.189921ms)
+✔ wrong password rejected, wrong host rejected (296.43786ms)
+✔ unique backup identifiers and salts (299.015099ms)
+✔ plain backup requires explicit confirmation and classifier (10.050175ms)
+✔ modified ciphertext with corrected CRC still fails authenticated scan (364.316632ms)
+✔ missing and extra ZIP entries rejected (444.131457ms)
+✔ bad path, duplicate, invalid ZIP and excessive entry refused (1.085544ms)
+✔ plain checksum detects corruption, not provenance (7.432042ms)
+✔ legacy source original password encoding and recovery KDF (1054.57273ms)
+✔ password NFC and length (3.130521ms)
+✔ recovery format (7.282621ms)
+✔ AES roundtrip, AAD, tamper, IV (403.467539ms)
+✔ PBKDF2 deterministic (394.195913ms)
+✔ ISO database namespace (6.259021ms)
+✔ ISO direct connection rejects old namespace (9.037421ms)
+✔ ISO legacy source restricted (5.205695ms)
+✔ ISO storage keys (0.201243ms)
+✔ safety fingerprint binds full size, chunk order and every byte across boundary (482.164615ms)
+✔ same raw key identity across imports (34.867056ms)
+✔ reservation callback precedes encryption and rejection stops seal (114.430903ms)
+✔ invalid IV rejected (1.837455ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3920.242415

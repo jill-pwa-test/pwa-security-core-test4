@@ -1,0 +1,70 @@
+{"label":"O-B1","bytes":1305,"sha256":"329c40741846cdee7f175b0eec81b6c9581c974c57b9ec60fd2f7c9175fad415","matches":true}
+{"label":"O-S1","bytes":1305,"sha256":"64ec7af5a957059da24a39dc895fe06f32e0b5964a2cf2cdc937aad186c707e9","matches":true}
+{
+  "allPassed": true,
+  "results": [
+    {
+      "stage": "TARGET_INPUT",
+      "passed": true,
+      "size": 1305,
+      "isBlob": true,
+      "isFile": true
+    },
+    {
+      "stage": "SAFETY_INPUT",
+      "passed": true,
+      "size": 1305,
+      "isBlob": true,
+      "isFile": true
+    },
+    {
+      "stage": "TARGET_FINGERPRINT",
+      "passed": true,
+      "fingerprint": "EF00AC0A732CF89C23A9EBB0A3A06E5886264F442EE8E1CFA2DCB777CB877773"
+    },
+    {
+      "stage": "SAFETY_FINGERPRINT",
+      "passed": true,
+      "fingerprint": "1ED9C7F61123EAD9F34C69DB3041D90E539921B1B7ACFD02A0FCCCE41F017D80"
+    },
+    {
+      "stage": "TARGET_HEADER",
+      "passed": true,
+      "id": "d1a86bd3-0315-4774-9a34-a5cdc0a939da",
+      "mode": "encrypted"
+    },
+    {
+      "stage": "SAFETY_HEADER",
+      "passed": true,
+      "id": "0e7a9a4e-14e0-4927-88d7-19f998e454bb",
+      "mode": "encrypted"
+    },
+    {
+      "stage": "SAFETY_SCAN",
+      "passed": true,
+      "id": "0e7a9a4e-14e0-4927-88d7-19f998e454bb",
+      "records": 1,
+      "attachments": 1,
+      "bytes": 21
+    },
+    {
+      "stage": "TARGET_SCAN",
+      "passed": true,
+      "id": "d1a86bd3-0315-4774-9a34-a5cdc0a939da",
+      "records": 1,
+      "attachments": 1,
+      "bytes": 21
+    },
+    {
+      "stage": "TARGET_REPEAT",
+      "passed": true,
+      "matches": true
+    },
+    {
+      "stage": "SAFETY_REPEAT",
+      "passed": true,
+      "matches": true
+    }
+  ],
+  "scope": "READ_ONLY_FILES_NOT_RESTORE_ELIGIBILITY"
+}
